@@ -1,0 +1,43 @@
+# AutoGrader .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.so
+
+# Django
+backend/staticfiles/
+backend/media/
+*.sqlite3
+db.sqlite3
+
+# Environment
+.env
+.env.local
+.env.production
+*.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.cache/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+.docker/
+
+# OS
+Thumbs.db
+.DS_Store

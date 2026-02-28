@@ -1,0 +1,94 @@
+.result-header {
+    margin-bottom: 24px;
+}
+
+.back-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent-blue);
+}
+
+/* Processing State */
+.processing-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.processing-animation {
+    margin-bottom: 8px;
+}
+
+.processing-state h2 {
+    font-size: 1.4rem;
+}
+
+.processing-state p {
+    color: var(--text-muted);
+    max-width: 400px;
+}
+
+.processing-steps {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.step.active {
+    color: var(--accent-blue);
+}
+
+.step.active .step-dot {
+    background: var(--accent-blue);
+    box-shadow: 0 0 8px rgba(137, 180, 250, 0.5);
+}
+
+.step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg-overlay);
+}
+
+/* Failed State */
+.failed-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.failed-state p {
+    color: var(--accent-red);
+    max-width: 500px;
+}
+
+/* Error State */
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 50px;
+    text-align: center;
+}

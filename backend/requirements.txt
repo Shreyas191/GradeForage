@@ -1,0 +1,33 @@
+# Django core
+Django==5.0.1
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+djangorestframework-simplejwt==5.3.1
+
+# Database
+psycopg2-binary==2.9.9
+
+# Async task processing
+celery==5.3.6
+redis==5.0.1
+
+# WebSocket support
+channels==4.0.0
+channels-redis==4.1.0
+daphne==4.0.0
+
+# Grading - Text analysis
+scikit-learn==1.4.0
+python-Levenshtein==0.23.0
+PyPDF2==3.0.1
+nltk==3.8.1
+
+# Grading - Code analysis
+astunparse==1.6.3
+
+# Production server
+gunicorn==21.2.0
+
+# Utilities
+python-dotenv==1.0.0
+whitenoise==6.6.0

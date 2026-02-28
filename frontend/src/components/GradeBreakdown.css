@@ -1,0 +1,263 @@
+.grade-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Overview */
+.grade-overview {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+}
+
+.grade-badge-lg {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+}
+
+.grade-badge-lg.grade-A {
+    background: var(--gradient-success);
+    color: #11111b;
+}
+
+.grade-badge-lg.grade-B {
+    background: linear-gradient(135deg, #89b4fa, #74c7ec);
+    color: #11111b;
+}
+
+.grade-badge-lg.grade-C {
+    background: linear-gradient(135deg, #f9e2af, #fab387);
+    color: #11111b;
+}
+
+.grade-badge-lg.grade-D {
+    background: var(--gradient-danger);
+    color: #11111b;
+}
+
+.overview-details h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.overview-details p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.overview-meta {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.plagiarism-alert {
+    margin-top: 8px;
+    padding: 8px 14px;
+    background: rgba(243, 139, 168, 0.1);
+    border: 1px solid rgba(243, 139, 168, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--accent-red);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.metric-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metric-icon {
+    font-size: 1.2rem;
+}
+
+.metric-header h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.metric-bar {
+    height: 6px;
+    background: var(--bg-overlay);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.metric-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.8s ease;
+}
+
+.metric-bar-fill.similarity {
+    background: var(--gradient-primary);
+}
+
+.metric-bar-fill.tests {
+    background: var(--gradient-success);
+}
+
+.metric-bar-fill.structure {
+    background: linear-gradient(135deg, #cba6f7, #f5c2e7);
+}
+
+.metric-bar-fill.tfidf {
+    background: var(--gradient-primary);
+}
+
+.metric-bar-fill.levenshtein {
+    background: linear-gradient(135deg, #fab387, #f9e2af);
+}
+
+.metric-bar-fill.keywords {
+    background: var(--gradient-success);
+}
+
+.metric-detail {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Missing Keywords */
+.missing-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.missing-keywords .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.keyword-chip {
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    background: rgba(243, 139, 168, 0.1);
+    color: var(--accent-red);
+    border-radius: 100px;
+    border: 1px solid rgba(243, 139, 168, 0.2);
+}
+
+/* Test Details */
+.test-details {
+    padding: 24px;
+}
+
+.test-details h3 {
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+.test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.test-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-base);
+}
+
+.test-item.passed {
+    border-left: 3px solid var(--accent-green);
+}
+
+.test-item.failed {
+    border-left: 3px solid var(--accent-red);
+}
+
+.test-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.test-error {
+    font-size: 0.8rem;
+    color: var(--accent-red);
+}
+
+.test-diff {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.test-diff div {
+    margin-bottom: 2px;
+}
+
+/* Explanation */
+.explanation {
+    padding: 24px;
+}
+
+.explanation h3 {
+    margin-bottom: 12px;
+}
+
+.explanation-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    background: var(--bg-base);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .grade-overview {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .overview-meta {
+        margin-left: 0;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}

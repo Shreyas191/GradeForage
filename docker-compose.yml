@@ -1,0 +1,121 @@
+# ==============================================================================
+# AutoGrader — Docker Compose Configuration
+# ==============================================================================
+# Services:
+#   1. db         — PostgreSQL 15 database
+#   2. redis      — Redis 7 (Celery broker + Channels layer + cache)
+#   3. backend    — Django + Daphne ASGI server
+#   4. celery     — Celery worker for async grading tasks
+#   5. frontend   — React SPA served via nginx
+#
+# Architecture:
+#   [Frontend:3000] → nginx → /api/ → [Backend:8000] → [PostgreSQL:5432]
+#                              /ws/  → [Backend:8000] → [Redis:6379]
+#                                      [Backend] → Celery task → [Redis] → [Worker]
+#
+# Usage:
+#   docker-compose up --build        # Build and start all services
+#   docker-compose up -d             # Start in daemon mode
+#   docker-compose logs -f celery    # Watch Celery worker logs
+#   docker-compose down              # Stop all services
+# ==============================================================================
+
+version: '3.9'
+
+services:
+  # ---- PostgreSQL Database ----
+  db:
+    image: postgres:15-alpine
+    container_name: autograder-db
+    environment:
+      POSTGRES_DB: autograder
+      POSTGRES_USER: autograder
+      POSTGRES_PASSWORD: autograder_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U autograder" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---- Redis (Broker + Cache + Channel Layer) ----
+  redis:
+    image: redis:7-alpine
+    container_name: autograder-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---- Django Backend (API + WebSocket Server) ----
+  backend:
+    build: ./backend
+    container_name: autograder-backend
+    environment:
+      - DJANGO_SECRET_KEY=production-secret-change-me-in-real-deployment
+      - DJANGO_DEBUG=True
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - POSTGRES_DB=autograder
+      - POSTGRES_USER=autograder
+      - POSTGRES_PASSWORD=autograder_pass
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+    volumes:
+      - media_data:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ---- Celery Worker (Async Grading) ----
+  # This is the same Docker image as the backend, but runs the Celery
+  # worker process instead of the web server. This allows independent
+  # scaling — spin up more workers to handle increased grading load.
+  celery:
+    build: ./backend
+    container_name: autograder-celery
+    command: celery -A autograder worker -l info --concurrency=4
+    environment:
+      - DJANGO_SECRET_KEY=production-secret-change-me-in-real-deployment
+      - DJANGO_DEBUG=True
+      - POSTGRES_DB=autograder
+      - POSTGRES_USER=autograder
+      - POSTGRES_PASSWORD=autograder_pass
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ---- React Frontend (nginx) ----
+  frontend:
+    build: ./frontend
+    container_name: autograder-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  media_data:
